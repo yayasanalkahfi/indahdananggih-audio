@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#eee5d6">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Anggih & Indah — Wedding Playlist</title>
 <style>
 :root{
@@ -417,6 +421,17 @@ document.getElementById("playlistTotal").textContent =
 
 renderPlaylist();
 window.setTimeout(enterPlaylist, 3600);
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js", {
+      scope: "/"
+    }).catch(error => {
+      console.error("Service Worker gagal:", error);
+    });
+  });
+}
 </script>
 </body>
 </html>
